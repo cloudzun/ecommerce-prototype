@@ -1,0 +1,7 @@
+{
+  "/api/*": "/$1",
+  "/api/products": "/products",
+  "/api/categories": "/categories",
+  "/api/cart": "/cart",
+  "/api/orders": "/orders"
+}
