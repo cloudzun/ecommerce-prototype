@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { api } from '../services/api';
+import api from '../services/api';
 import type { Product } from '../types';
 import ProductList from '../components/products/ProductList';
 
@@ -35,29 +35,13 @@ export default function ProductsPage() {
     async function fetchProducts() {
       setIsLoading(true);
       try {
-        let endpoint = '/products?isActive=true';
+        const allProducts = await api.products.getAll({
+          category: selectedCategory || undefined,
+          search: searchQuery || undefined,
+          sort: sortBy || undefined,
+        });
 
-        if (selectedCategory) {
-          endpoint += `&category=${selectedCategory}`;
-        }
-
-        if (searchQuery) {
-          endpoint += `&q=${encodeURIComponent(searchQuery)}`;
-        }
-
-        const allProducts = await api.get<Product[]>(endpoint);
-
-        let filteredProducts = allProducts;
-
-        if (sortBy === 'price-asc') {
-          filteredProducts = [...allProducts].sort((a, b) => a.price - b.price);
-        } else if (sortBy === 'price-desc') {
-          filteredProducts = [...allProducts].sort((a, b) => b.price - a.price);
-        } else if (sortBy === 'rating') {
-          filteredProducts = [...allProducts].sort((a, b) => b.rating - a.rating);
-        }
-
-        setProducts(filteredProducts);
+        setProducts(allProducts);
       } catch (error) {
         console.error('Failed to fetch products:', error);
       } finally {

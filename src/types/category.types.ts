@@ -14,6 +14,10 @@ export interface Category {
   image?: string;
   /** Parent category ID for hierarchical structure */
   parentId?: string | null;
+  /** Whether category is active and visible */
+  isActive?: boolean;
+  /** Display order for sorting */
+  sortOrder?: number;
   /** Child categories (populated in tree views) */
   children?: Category[];
 }

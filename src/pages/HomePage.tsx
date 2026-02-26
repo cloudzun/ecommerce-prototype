@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
+import api from '../services/api';
 import type { Product } from '../types';
 import ProductList from '../components/products/ProductList';
 import { Spinner } from '../components/common/Spinner';
@@ -12,8 +12,8 @@ export default function HomePage() {
   useEffect(() => {
     async function fetchFeaturedProducts() {
       try {
-        const products = await api.get<Product[]>('/products?_limit=8');
-        setFeaturedProducts(products);
+        const allProducts = await api.products.getAll();
+        setFeaturedProducts(allProducts.slice(0, 8));
       } catch (error) {
         console.error('Failed to fetch featured products:', error);
       } finally {

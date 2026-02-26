@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { api } from '../services/api';
+import api from '../services/api';
 import type { Product } from '../types';
 import ProductDetail from '../components/products/ProductDetail';
 import ProductList from '../components/products/ProductList';
@@ -19,14 +19,13 @@ export default function ProductDetailPage() {
 
       setIsLoading(true);
       try {
-        const productData = await api.get<Product>(`/products/${id}`);
-        setProduct(productData);
+        const productData = await api.products.getById(id);
+        if (productData) {
+          setProduct(productData);
 
-        // Fetch related products from same category
-        const related = await api.get<Product[]>(
-          `/products?category=${productData.category}&isActive=true&_limit=4`
-        );
-        setRelatedProducts(related.filter((p) => p.id !== id));
+          const related = await api.products.getAll({ category: productData.category });
+          setRelatedProducts(related.filter((p: Product) => p.id !== id).slice(0, 4));
+        }
       } catch (error) {
         console.error('Failed to fetch product:', error);
       } finally {
